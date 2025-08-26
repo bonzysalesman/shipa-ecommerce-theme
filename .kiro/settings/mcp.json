@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "/Users/bonzysalesman/.local/bin/uvx",
+      "args": [
+        "mcp-server-fetch@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "fetch"
+      ]
+    },
+    "playwright": {
+      "command": "uvx",
+      "args": [
+        "mcp-playwright@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "create_browser_session",
+        "close_browser_session",
+        "navigate_to_url",
+        "take_screenshot",
+        "click_element",
+        "fill_input",
+        "get_text_content",
+        "execute_javascript"
+      ]
+    },
+    "puppeteer": {
+      "command": "uvx",
+      "args": ["mcp-server-puppeteer@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": ["screenshot", "navigate", "get_content", "click", "type"]
+    }
+  }
+}

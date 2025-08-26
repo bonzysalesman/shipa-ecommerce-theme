@@ -1,0 +1,45 @@
+# Dependencies and vendors
+vendor/
+node_modules/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Caches and logs
+.phpunit.result.cache
+*.log
+mcp.log
+
+# Archives and downloads
+ngrok-*.tgz
+
+# Misc
+*.swp
+*.swo
+
+# Local development directories
+local-wp/
+shipa-final/
+
+# Large files and archives
+*.tar.gz
+*.zip
+*.rar
+
+# Large images (keep smaller versions)
+assets/images/
+img/
+
+# Large log files
+*.log
+
+# Large binary files
+*.png
+*.jpg
+*.jpeg
+*.gif
+header_white.png
+screenshot.png

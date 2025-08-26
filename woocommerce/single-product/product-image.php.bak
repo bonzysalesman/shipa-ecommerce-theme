@@ -1,0 +1,232 @@
+<?php
+/**
+ * Enhanced Single Product Image Gallery
+ *
+ * Enhanced product gallery template with improved structure, styling, and functionality.
+ *
+ * @package Glauss Child Theme
+ * @version 2.0.0
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// Ensure WooCommerce gallery function exists
+if ( ! function_exists( 'wc_get_gallery_image_html' ) ) {
+    return;
+}
+
+global $product;
+
+// Check if product is valid
+if ( ! is_a( $product, 'WC_Product' ) ) {
+    return;
+}
+
+// Get gallery settings
+$columns           = apply_filters( 'woocommerce_product_thumbnails_columns', 5 );
+$post_thumbnail_id = $product->get_image_id();
+$attachment_ids    = $product->get_gallery_image_ids();
+$has_images        = $post_thumbnail_id || ! empty( $attachment_ids );
+$gallery_image_ids = array_filter( array_merge( array( $post_thumbnail_id ), $attachment_ids ) );
+
+// Main wrapper classes
+$wrapper_classes = apply_filters(
+    'woocommerce_single_product_image_gallery_classes',
+    array(
+        'glauss-product-gallery',
+        'woocommerce-product-gallery',
+        'woocommerce-product-gallery--' . ( $has_images ? 'with-images' : 'without-images' ),
+        'woocommerce-product-gallery--columns-' . absint( $columns ),
+    )
+);
+?>
+
+<div class="<?php echo esc_attr( implode( ' ', array_map( 'sanitize_html_class', $wrapper_classes ) ) ); ?>" 
+     data-columns="<?php echo esc_attr( $columns ); ?>" 
+     data-product-id="<?php echo esc_attr( $product->get_id() ); ?>">
+    
+    <!-- Loading State -->
+    <div class="gallery-loading-state" aria-hidden="true">
+        <div class="loading-placeholder main-image-placeholder">
+            <div class="loading-spinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden"><?php esc_html_e( 'Loading...', 'glauss-child' ); ?></span>
+                </div>
+            </div>
+        </div>
+        <div class="loading-placeholder thumbnails-placeholder mt-3">
+            <div class="row g-2">
+                <?php for ( $i = 0; $i < 4; $i++ ) : ?>
+                    <div class="col-3">
+                        <div class="thumbnail-placeholder"></div>
+                    </div>
+                <?php endfor; ?>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Gallery Content -->
+    <figure class="woocommerce-product-gallery__wrapper">
+        
+        <!-- Main Image Container -->
+        <div class="gallery-main-container position-relative">
+            <?php if ( $has_images ) { ?>
+                
+                <!-- Product Badges -->
+                <div class="product-badges">
+                    <?php 
+                    // Sale badge
+                    if ( $product->is_on_sale() ) { 
+                        $sale_text = __( 'Sale!', 'woocommerce' );
+                        
+                        // Calculate percentage if possible
+                        if ( $product->get_type() === 'simple' || $product->get_type() === 'external' ) {
+                            $regular_price = $product->get_regular_price();
+                            $sale_price = $product->get_sale_price();
+                            
+                            if ( $regular_price && $sale_price ) {
+                                $percentage = round( ( ( $regular_price - $sale_price ) / $regular_price ) * 100 );
+                                $sale_text = sprintf( __( '-%s%%', 'glauss-child' ), $percentage );
+                            }
+                        }
+                        echo '<span class="badge badge-sale">' . esc_html( $sale_text ) . '</span>';
+                    } 
+                    
+                    // Stock status badges
+                    if ( ! $product->is_in_stock() ) {
+                        echo '<span class="badge badge-out-of-stock">' . esc_html__( 'Out of Stock', 'glauss-child' ) . '</span>';
+                    } elseif ( $product->get_manage_stock() && $product->get_stock_quantity() <= get_option( 'woocommerce_notify_low_stock_amount' ) ) {
+                        echo '<span class="badge badge-low-stock">' . esc_html__( 'Low Stock', 'glauss-child' ) . '</span>';
+                    }
+                    
+                    // Featured badge
+                    if ( $product->is_featured() ) {
+                        echo '<span class="badge badge-featured">' . esc_html__( 'Featured', 'glauss-child' ) . '</span>';
+                    }
+                    ?>
+                </div>
+
+                <!-- Main Product Image -->
+                <div class="gallery-main-image" data-current-index="0">
+                    <?php
+                    if ( $post_thumbnail_id ) {
+                        $image_src = wp_get_attachment_image_src( $post_thumbnail_id, 'woocommerce_single' );
+                        $full_src = wp_get_attachment_image_src( $post_thumbnail_id, 'full' );
+                        $image_alt = get_post_meta( $post_thumbnail_id, '_wp_attachment_image_alt', true ) ?: get_the_title( $post_thumbnail_id );
+                        
+                        if ( $image_src ) {
+                            echo '<div class="woocommerce-product-gallery__image" data-thumb="' . esc_url( $image_src[0] ) . '">';
+                            echo '<a href="' . esc_url( $full_src[0] ) . '" ';
+                            echo 'class="woocommerce-product-gallery__trigger" ';
+                            echo 'data-rel="lightbox" ';
+                            echo 'aria-label="' . esc_attr__( 'Enlarge image', 'glauss-child' ) . '">';
+                            
+                            echo wp_get_attachment_image( 
+                                $post_thumbnail_id, 
+                                'woocommerce_single', 
+                                false, 
+                                array(
+                                    'class' => 'wp-post-image',
+                                    'alt'   => $image_alt,
+                                    'title' => get_the_title( $post_thumbnail_id ),
+                                    'data-caption' => wp_get_attachment_caption( $post_thumbnail_id ) ?: $image_alt,
+                                    'data-large_image' => $full_src[0],
+                                    'data-large_image_width' => $full_src[1],
+                                    'data-large_image_height' => $full_src[2],
+                                    'loading' => 'eager',
+                                    'fetchpriority' => 'high'
+                                )
+                            );
+                            
+                            echo '</a></div>';
+                        }
+                    } else {
+                        // Fallback to placeholder
+                        echo '<div class="woocommerce-product-gallery__image--placeholder">';
+                        echo sprintf( 
+                            '<img src="%s" alt="%s" class="wp-post-image" />',
+                            esc_url( wc_placeholder_img_src( 'woocommerce_single' ) ),
+                            esc_attr__( 'Awaiting product image', 'woocommerce' )
+                        );
+                        echo '</div>';
+                    }
+                    ?>
+                </div>
+                
+            <?php } else { ?>
+                <!-- No Images Placeholder -->
+                <div class="gallery-no-images">
+                    <div class="no-images-placeholder">
+                        <i class="fas fa-image" aria-hidden="true"></i>
+                        <p><?php esc_html_e( 'No product images available', 'glauss-child' ); ?></p>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+
+        <!-- Thumbnail Navigation -->
+        <?php if ( $has_images && count( $gallery_image_ids ) > 1 ) { ?>
+        <div class="gallery-thumbnails" 
+             role="tablist" 
+             aria-label="<?php esc_attr_e( 'Product thumbnails', 'glauss-child' ); ?>">
+            
+            <button type="button" 
+                    class="thumb-nav thumb-prev" 
+                    aria-label="<?php esc_attr_e( 'Previous thumbnails', 'glauss-child' ); ?>"
+                    aria-hidden="true"
+                    tabindex="-1">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="thumbnails-container">
+                <?php
+                foreach ( $gallery_image_ids as $index => $attachment_id ) {
+                    $thumbnail_src = wp_get_attachment_image_src( $attachment_id, 'woocommerce_gallery_thumbnail' );
+                    $full_src = wp_get_attachment_image_src( $attachment_id, 'full' );
+                    $image_alt = get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ?: get_the_title( $attachment_id );
+                    
+                    if ( ! $thumbnail_src ) {
+                        continue;
+                    }
+                    
+                    $is_active = $index === 0 ? 'true' : 'false';
+                    $tab_index = $index === 0 ? '0' : '-1';
+                    $classes = $index === 0 ? 'thumbnail-item active' : 'thumbnail-item';
+                    ?>
+                    <div class="<?php echo esc_attr( $classes ); ?>" 
+                         data-index="<?php echo esc_attr( $index ); ?>" 
+                         role="tab" 
+                         aria-selected="<?php echo $is_active; ?>"
+                         tabindex="<?php echo $tab_index; ?>"
+                         aria-label="<?php echo esc_attr( sprintf( __( 'Product image %d of %d', 'glauss-child' ), $index + 1, count( $gallery_image_ids ) ) ); ?>">
+                        <img src="<?php echo esc_url( $thumbnail_src[0] ); ?>" 
+                             alt="<?php echo esc_attr( $image_alt ); ?>" 
+                             class="thumbnail-image"
+                             width="<?php echo esc_attr( $thumbnail_src[1] ); ?>"
+                             height="<?php echo esc_attr( $thumbnail_src[2] ); ?>"
+                             data-full-src="<?php echo esc_url( $full_src[0] ); ?>"
+                             data-large_image="<?php echo esc_url( $full_src[0] ); ?>"
+                             data-large_image_width="<?php echo esc_attr( $full_src[1] ); ?>"
+                             data-large_image_height="<?php echo esc_attr( $full_src[2] ); ?>"
+                             loading="lazy"
+                             decoding="async"
+                             fetchpriority="<?php echo $index < 3 ? 'high' : 'low'; ?>">
+                    </div>
+                    <?php
+                }
+                ?>
+            </div>
+            
+            <button type="button" 
+                    class="thumb-nav thumb-next" 
+                    aria-label="<?php esc_attr_e( 'Next thumbnails', 'glauss-child' ); ?>"
+                    aria-hidden="true"
+                    tabindex="-1">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+        </div>
+        <?php } ?>
+        
+    </figure>
+</div>
