@@ -1,0 +1,372 @@
+/**
+ * Checkout Optimization Styles
+ * 
+ * Enhanced styling for optimized checkout process
+ * 
+ * @package SHIPA Child Theme
+ * @since 1.0.0
+ */
+
+/* Checkout Progress Indicator */
+.checkout-progress-indicator {
+    margin-bottom: 2rem;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex: 1;
+    max-width: 150px;
+}
+
+.progress-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 60%;
+    width: 80%;
+    height: 2px;
+    background: #e0e0e0;
+    z-index: 1;
+}
+
+.progress-step.completed::after {
+    background: #28a745;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 8px;
+}
+
+.progress-step.active .step-number {
+    background: #007cba;
+    color: white;
+}
+
+.progress-step.completed .step-number {
+    background: #28a745;
+    color: white;
+}
+
+.progress-step.completed .step-number::before {
+    content: '✓';
+    font-size: 16px;
+}
+
+.step-label {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+.progress-step.active .step-label {
+    color: #007cba;
+    font-weight: 600;
+}
+
+/* Guest Checkout Notice */
+.guest-checkout-notice {
+    border-left: 4px solid #17a2b8;
+    background: #f8f9fa;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.guest-checkout-notice h4 {
+    color: #17a2b8;
+    margin-bottom: 0.5rem;
+}
+
+/* Social Login Section */
+.social-login-section {
+    text-align: center;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.social-login-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.social-login-btn {
+    min-width: 200px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.social-login-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.social-login-btn i {
+    margin-right: 0.5rem;
+}
+
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #dee2e6;
+}
+
+.divider span {
+    background: white;
+    padding: 0 1rem;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* Enhanced Form Fields */
+.enhanced-field {
+    position: relative;
+}
+
+.enhanced-field input,
+.enhanced-field select {
+    border-radius: 6px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.enhanced-field input:focus,
+.enhanced-field select:focus {
+    border-color: #007cba;
+    box-shadow: 0 0 0 0.2rem rgba(0, 124, 186, 0.25);
+    outline: none;
+}
+
+.enhanced-field.field-valid input,
+.enhanced-field.field-valid select {
+    border-color: #28a745;
+}
+
+.enhanced-field.field-error input,
+.enhanced-field.field-error select {
+    border-color: #dc3545;
+}
+
+.required-indicator {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.field-error {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 14px;
+}
+
+/* Quantity Controls */
+.quantity-wrapper {
+    display: flex;
+    align-items: center;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    overflow: hidden;
+    max-width: 120px;
+}
+
+.quantity-minus,
+.quantity-plus {
+    border: none;
+    background: #f8f9fa;
+    width: 32px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.quantity-minus:hover,
+.quantity-plus:hover {
+    background: #e9ecef;
+}
+
+.quantity-wrapper .qty {
+    border: none;
+    text-align: center;
+    width: 56px;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    background: white;
+}
+
+.quantity-wrapper .qty:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Cart Optimization */
+.cart_item.updating {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.cart_item.removing {
+    background: #fff5f5;
+    opacity: 0.8;
+}
+
+.cart-message {
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    margin-bottom: 1rem;
+}
+
+/* Order Confirmation Enhancements */
+.order-confirmation-enhancements {
+    margin-top: 2rem;
+}
+
+.delivery-estimate {
+    border-left: 4px solid #17a2b8;
+}
+
+.order-tracking {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.order-social-share {
+    text-align: center;
+}
+
+.social-share-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .social-login-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .social-login-btn {
+        min-width: 250px;
+    }
+    
+    .progress-steps {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .progress-step:not(:last-child)::after {
+        display: none;
+    }
+    
+    .social-share-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .quantity-wrapper {
+        max-width: 100px;
+    }
+}
+
+/* Loading States */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007cba;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Accessibility Improvements */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus Indicators */
+button:focus,
+input:focus,
+select:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .enhanced-field input,
+    .enhanced-field select {
+        border-width: 3px;
+    }
+    
+    .progress-step.active .step-number {
+        border: 3px solid #000;
+    }
+}

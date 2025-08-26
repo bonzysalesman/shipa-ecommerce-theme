@@ -53,6 +53,47 @@ add_action('init', function() {
     $meta_manager->init();
 }, 5);
 
+// Initialize schema markup
+add_action('init', function() {
+    $schema_markup = SchemaMarkup::getInstance();
+    $schema_markup->init();
+}, 6);
+
+// Initialize sitemap generator
+add_action('init', function() {
+    $sitemap_generator = SitemapGenerator::getInstance();
+    $sitemap_generator->init();
+}, 7);
+
+// Initialize search enhancement
+add_action('init', function() {
+    $search_enhancement = SearchEnhancement::getInstance();
+    $search_enhancement->init();
+}, 8);
+
+// Initialize checkout optimization
+use GlaussChild\Checkout\CheckoutOptimization;
+add_action('init', function() {
+    $checkout_optimization = CheckoutOptimization::getInstance();
+    $checkout_optimization->init();
+}, 9);
+
+// Enqueue checkout optimization styles
+add_action('wp_enqueue_scripts', function() {
+    if (is_checkout() || is_cart()) {
+        wp_enqueue_style(
+            'checkout-optimization',
+            get_stylesheet_directory_uri() . '/assets/css/checkout-optimization.css',
+            [],
+            '1.0.0'
+        );
+    }
+});
+add_action('init', function() {
+    $meta_manager = MetaManager::getInstance();
+    $meta_manager->init();
+}, 5);
+
 // Initialize SEO schema markup
 add_action('init', function() {
     $schema_markup = SchemaMarkup::getInstance();

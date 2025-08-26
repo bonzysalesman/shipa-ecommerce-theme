@@ -63,6 +63,13 @@ class SearchEnhancement implements SearchInterface {
      * Constructor
      */
     private function __construct() {
+        // Don't initialize hooks in constructor to allow manual initialization
+    }
+    
+    /**
+     * Initialize the search enhancement
+     */
+    public function init() {
         $this->initHooks();
     }
     
