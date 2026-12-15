@@ -65,6 +65,9 @@ This feature focuses on transforming the existing WordPress/WooCommerce theme in
 3. WHEN users encounter 404 errors THEN they SHALL see a helpful custom error page
 4. WHEN the site experiences downtime THEN monitoring systems SHALL alert administrators
 5. IF performance degrades THEN the system SHALL provide metrics to identify bottlenecks
+6. WHEN the site is in production THEN it SHALL have real-time error monitoring with alerting
+7. WHEN system performance degrades THEN administrators SHALL be notified within 5 minutes
+8. WHEN critical errors occur THEN they SHALL be automatically escalated to on-call personnel
 
 ### Requirement 6
 
@@ -101,3 +104,15 @@ This feature focuses on transforming the existing WordPress/WooCommerce theme in
 3. WHEN backups are needed THEN they SHALL be easily restorable with minimal downtime
 4. WHEN updates are applied THEN the system SHALL maintain version control and rollback capability
 5. IF a disaster occurs THEN the site SHALL be recoverable within 4 hours
+
+### Requirement 9
+
+**User Story:** As a development team, I want robust version control and operational security, so that the codebase is protected against loss and can be safely deployed to production.
+
+#### Acceptance Criteria
+
+1. WHEN code is developed THEN it SHALL be committed to a remote Git repository within 24 hours
+2. WHEN production code exists THEN it SHALL have automated backup to at least 2 separate locations
+3. WHEN deploying to production THEN the system SHALL have rollback capability within 15 minutes
+4. WHEN critical changes are made THEN they SHALL be reviewed and tested before deployment
+5. IF the primary development environment fails THEN work SHALL be recoverable within 2 hours

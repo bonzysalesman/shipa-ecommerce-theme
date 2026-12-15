@@ -12,15 +12,19 @@ spl_autoload_register(function ($class_name) {
         return;
     }
     
-    // Remove the namespace prefix
-    $class_name = str_replace('GlaussChild\\', '', $class_name);
-    
-    // Convert namespace separators to directory separators
-    $class_name = str_replace('\\', DIRECTORY_SEPARATOR, $class_name);
-    
-    // Keep original case for filename and add .php extension
-    $file_name = $class_name . '.php';
-    
+    // Remove the namespace prefix, e.g. "SEO\MetaManager"
+    $relative = substr($class_name, strlen('GlaussChild\\'));
+    $parts = explode('\\', $relative);
+
+    // Folders under includes/ are lowercase (seo/, security/, ...) while the
+    // namespaces are not (SEO, Security, ...). Lowercase the folder part so the
+    // path also resolves on case-sensitive filesystems (most Linux hosts);
+    // the file name keeps the class name's case.
+    $class_file = array_pop($parts);
+    $dirs = array_map('strtolower', $parts);
+    $dirs[] = $class_file;
+    $file_name = implode(DIRECTORY_SEPARATOR, $dirs) . '.php';
+
     // Build the full file path
     $file_path = get_stylesheet_directory() . '/includes/' . $file_name;
     
@@ -30,4 +34,4 @@ spl_autoload_register(function ($class_name) {
     }
 });
 
-// PSR-4 autoloader handles all class loading automatically
+// Composer (tests) loads the same classes through the classmap in composer.json.
