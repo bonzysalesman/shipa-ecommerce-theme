@@ -5,8 +5,8 @@
         "phpunit/phpunit": "^12.3"
     },
     "autoload": {
-        "psr-4": {
-            "GlaussChild\\": "includes/"
-        }
+        "classmap": [
+            "includes/"
+        ]
     }
 }
