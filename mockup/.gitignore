@@ -1,0 +1,5 @@
+# The root .gitignore excludes images; the mockup page needs its own.
+# Re-include only the images index.html loads (src/, compare/ and the full-size
+# capture PNGs stay ignored).
+!img/
+!img/**

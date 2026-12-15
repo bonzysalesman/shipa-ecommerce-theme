@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>SHIPA homepage mockup</title>
+<meta name="claude:search" content="A static homepage mockup for SHIPA, a streetwear online store, built from its WordPress child theme. It shows a photo hero with a neon-green Shop the Drop button, new-arrival product cards with prices, store categories, brand logos, collections, blog posts, a newsletter sign-up and a footer. Desktop and mobile layouts; an e-commerce landing page design. A second view sets full-page screenshots of the archived live shipa.co.ls homepage beside the mockup, with a desktop/mobile switch and notes on what changed.">
+<!-- Parent theme (Understrap) is Bootstrap-based; Bootstrap 4.5 stands in for it here -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Source+Sans+Pro:wght@600;800&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="css/custom.css">
+<style>
+  /* ---- Mockup-only additions (not in the theme) ---- */
+  /* Stand-in for theme images that are missing from the folder.
+     Each placeholder is labeled with the file the template expects. */
+  .ph { position: relative; background: linear-gradient(135deg, #2b2b2b 0%, #4a4a4a 55%, #6b6b6b 100%); }
+  .ph::after {
+    content: attr(data-file);
+    position: absolute; left: 10px; bottom: 8px; z-index: 0;
+    font: 500 11px/1.2 Inter, monospace; color: rgba(255,255,255,.55);
+    letter-spacing: .02em;
+  }
+  .ph.light { background: linear-gradient(135deg, #e9ecef 0%, #dfe3e7 100%); }
+  .ph.light::after { color: rgba(0,0,0,.4); }
+
+  /* "Baked" crops: the screenshot already contains the overlay + text, so show the crop
+     as the whole block and keep the HTML text only for screen readers. */
+  .hero-section.baked { background: url('img/hero-1234-baked.jpg') center / cover no-repeat;
+    min-height: 0 !important; aspect-ratio: 2804 / 1290; padding: 0; }
+  .baked-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .category-card-v2.baked .category-image, .collection-card-v2.baked .collection-image { transform: none !important; filter: none !important; }
+  .category-card-v2.baked .category-overlay, .collection-card-v2.baked .collection-overlay-v2 { background: transparent !important; }
+  .collection-card-v2.baked .collection-image { background-position: left center !important; }
+  .product-image.real { background-color: #fff; }
+  @media (max-width: 991.98px) {
+    /* keep baked collection crops at their own proportions so titles aren't cropped */
+    .collection-card-v2.baked.collection-card-large { min-height: 0; aspect-ratio: 1270 / 1200; }
+    .collection-card-v2.baked.collection-card-small { min-height: 0; aspect-ratio: 1270 / 567; }
+  }
+  .brand-logo { height: 120px; display: flex; align-items: center; justify-content: center; }
+  .brand-logo img { max-height: 120px; max-width: 100%; }
+  .navbar-brand.shipa-wordmark { font-family: 'Permanent Marker', cursive; font-size: 2rem; letter-spacing: .04em; }
+  .navbar-nav .nav-link { font-size: .8rem; }
+  .cart-link { position: relative; }
+  .cart-count { position: absolute; top: -2px; right: -8px; background: #000; color: #fff; border-radius: 50%;
+                font-size: .65rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; }
+
+  .brand-logo-placeholder { height: 120px; border: 2px solid #000; background: #fff; display: flex;
+    align-items: center; justify-content: center; text-align: center; padding: .5rem; }
+  .brand-logo-placeholder span { font-family: 'Source Sans Pro', sans-serif; font-weight: 800; font-size: 1rem; line-height: 1.1; }
+  .brand-logo-placeholder small { display: block; font: 500 9px Inter, monospace; color: #888; margin-top: .35rem; word-break: break-all; }
+
+  .blog-post-image-placeholder { height: 220px; border-top-left-radius: .5rem; border-top-right-radius: .5rem; }
+
+  .mockup-note { background: #000; color: #fff; font: 500 12px Inter, sans-serif; text-align: center; padding: 6px 12px; }
+  .mockup-note b { color: var(--color-accent); }
+
+  .site-footer-mock { background: var(--color-surface-2); padding: 3rem 0 1.5rem; }
+  .site-footer-mock h5 { font-size: .9rem; font-weight: 800; text-transform: uppercase; }
+  .site-footer-mock ul { list-style: none; padding: 0; }
+  .site-footer-mock li { margin-bottom: .35rem; font-size: .9rem; }
+
+  /* ---- View switch + comparison view (mockup-only) ---- */
+  .view-switch { display: flex; justify-content: center; gap: 6px; background: #000; padding: 0 12px 8px; }
+  .view-switch a { color: #fff; font: 700 13px Inter, sans-serif; padding: 8px 14px; border: 1px solid #555; border-radius: 4px; text-decoration: none; min-height: 36px; }
+  .view-switch a[aria-current="page"] { background: var(--color-accent); color: #000; border-color: var(--color-accent); }
+  .view-switch a:focus-visible, .cmp-tabs button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  #compare-view { max-width: 1240px; margin: 0 auto; padding: 32px 16px 64px; }
+  #compare-view h1 { font: 800 clamp(28px, 4vw, 44px)/1.1 Inter, sans-serif; margin: 0 0 8px; }
+  #compare-view .lede { color: var(--color-text-secondary); max-width: 70ch; margin-bottom: 20px; }
+  .cmp-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .cmp-tabs button { font: 700 15px Inter, sans-serif; padding: 10px 20px; min-height: 44px; border: 2px solid #000; background: #fff; color: #000; border-radius: 4px; cursor: pointer; }
+  .cmp-tabs button[aria-pressed="true"] { background: #000; color: #fff; }
+  .cmp-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+  .cmp-grid.mobile { max-width: 820px; }
+  .cmp-grid figure { margin: 0; background: #fff; border: 1px solid var(--color-border-primary); border-radius: 6px; overflow: hidden; }
+  .cmp-grid figcaption { font: 700 14px Inter, sans-serif; padding: 10px 12px; border-bottom: 1px solid var(--color-border-primary); position: sticky; top: 0; background: #fff; }
+  .cmp-grid figcaption span { display: block; font-weight: 500; font-size: 13px; color: var(--color-text-secondary); }
+  .cmp-grid img { display: block; width: 100%; height: auto; }
+  .cmp-notes { margin-top: 32px; max-width: 900px; }
+  .cmp-notes h2 { font: 800 22px Inter, sans-serif; margin-bottom: 12px; }
+  .cmp-notes dl { display: grid; grid-template-columns: minmax(0,10em) minmax(0,1fr); gap: 8px 20px; margin: 0; }
+  .cmp-notes dt { font-weight: 700; }
+  .cmp-notes dd { margin: 0; color: var(--color-text-secondary); }
+  @media (max-width: 600px) { .cmp-notes dl { grid-template-columns: minmax(0,1fr); } .cmp-notes dd { margin-bottom: 10px; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="mockup-note">
+  Static mockup built from <b>~/Downloads/shipa-child-theme</b> (loop-templates/content-page.php + css/custom.css).
+  Images are cropped from the SHIPA homepage screenshot in working_drafts (fullscreen.png); grey blocks are images that screenshot doesn't show.
+</div>
+<nav class="view-switch" aria-label="View">
+  <a href="#mockup" data-view="mockup">Mockup</a>
+  <a href="#compare" data-view="compare">Compare with live site</a>
+</nav>
+
+<section id="compare-view" hidden>
+  <h1>Mockup vs. the live site</h1>
+  <p class="lede">The live site is the shipa.co.ls homepage as the Wayback Machine archived it on 15 July 2025. The domain no longer resolves, so this is the most recent full copy. The mockup images are full-page captures of this page.</p>
+  <div class="cmp-tabs" role="group" aria-label="Screen size">
+    <button type="button" id="cmp-desktop" aria-pressed="true">Desktop</button>
+    <button type="button" id="cmp-mobile" aria-pressed="false">Mobile</button>
+  </div>
+  <div class="cmp-grid" id="cmp-grid-desktop">
+    <figure><figcaption>Live site<span>Archived 15 Jul 2025, 1440px wide</span></figcaption><img src="img/compare/live-desktop.jpg" alt="Full-page capture of the archived shipa.co.ls homepage on desktop" loading="lazy" width="800" height="2893"></figure>
+    <figure><figcaption>Mockup<span>From shipa-child-theme, 1440px wide</span></figcaption><img src="img/compare/mockup-desktop.jpg" alt="Full-page capture of the mockup homepage on desktop" loading="lazy" width="1165" height="3500"></figure>
+  </div>
+  <div class="cmp-grid mobile" id="cmp-grid-mobile" hidden>
+    <figure><figcaption>Live site<span>Archived 15 Jul 2025, 375px wide</span></figcaption><img src="img/compare/live-mobile.jpg" alt="Full-page capture of the archived shipa.co.ls homepage on a phone" loading="lazy" width="375" height="9976"></figure>
+    <figure><figcaption>Mockup<span>From shipa-child-theme, 390px wide</span></figcaption><img src="img/compare/mockup-mobile.jpg" alt="Full-page capture of the mockup homepage on a phone" loading="lazy" width="390" height="7854"></figure>
+  </div>
+
+  <div class="cmp-notes">
+    <h2>What changes</h2>
+    <dl>
+      <dt>Look</dt><dd>Live: dark header and grey concrete-texture backgrounds. Mockup: clean white with a neon-green accent.</dd>
+      <dt>Hero</dt><dd>Live: a rotating slider (Accessories, Phupu collection, Beanies). Mockup: one static "The Future of Streetwear is Here" hero.</dd>
+      <dt>Products</dt><dd>Live: "tse ncha" with apparel, accessories, headwear and sale tabs over a nine-product grid. Mockup: four New Arrivals plus an Explore Our Store row.</dd>
+      <dt>Prices</dt><dd>Live shows prices as L500.00; the mockup uses M 1,200.00.</dd>
+      <dt>Story and spotlight</dt><dd>Live has the "ntoa ea lithunya beanies 1881" banner and a single "tse trendang" product. The mockup carries the 1881 beanie as its Limited Edition Drops collection card.</dd>
+      <dt>Brands and blog</dt><dd>Only in the mockup: Shop By Brand logos and From The Blog.</dd>
+      <dt>Footer</dt><dd>Live: black, with newsletter, four link columns and EcoCash, Mastercard and M-Pesa logos. Mockup: a "Join the Movement" newsletter band above a light footer.</dd>
+      <dt>Mobile</dt><dd>Live stacks one product per row, so its nine products fill about half the page, and its category tabs disappear. The mockup also stacks one per row but keeps every section.</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="site" id="page">
+
+  <!-- Navbar (header.php; menu items as shown in the SHIPA portfolio mockup) -->
+  <div id="wrapper-navbar">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top border-bottom">
+      <div class="container">
+        <a class="navbar-brand p-0" href="#"><img src="img/shipa-logo.png" alt="SHIPA" height="40"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ml-auto align-items-lg-center" id="main-menu">
+            <li class="nav-item"><a class="nav-link" href="#">Store</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Brands</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">New Arrivals</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Sales</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Collections</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Pop-Ups</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-5.5 4.5-9 10-9s10 3.5 10 9z"/></svg>
+              My Account</a></li>
+            <li class="nav-item"><a class="nav-link cart-link" href="#" aria-label="Cart">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 2h4l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 6H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+              <span class="cart-count">0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="hero-section baked">
+      <div class="hero-content text-center baked-text">
+        <h1 class="text-white">The Future of Streetwear is Here</h1>
+        <p class="subheading text-white">Discover exclusive drops from global and local creators.</p>
+        <button class="btn btn-lg cta-button">Shop the Drop</button>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section id="new-arrivals" class="py-5">
+      <div class="container">
+        <h2 class="text-center section-heading">New Arrivals</h2>
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4"><div class="product-card">
+            <div class="product-image real" style="background-image:url('img/product-hoodie.jpg')"></div>
+            <div class="card-body"><h5 class="card-title">Urban Canvas Hoodie</h5><p class="card-text product-price">M 1,200.00</p><button class="btn btn-outline-dark btn-sm quick-add-btn">Quick Add</button></div>
+          </div></div>
+          <div class="col-md-6 col-lg-3 mb-4"><div class="product-card">
+            <div class="product-image real" style="background-image:url('img/product-pants.jpg')"></div>
+            <div class="card-body"><h5 class="card-title">Reflective Tech Joggers</h5><p class="card-text product-price">M 950.00</p><button class="btn btn-outline-dark btn-sm quick-add-btn">Quick Add</button></div>
+          </div></div>
+          <div class="col-md-6 col-lg-3 mb-4"><div class="product-card">
+            <div class="product-image real" style="background-image:url('img/product-tshirt.jpg')"></div>
+            <div class="card-body"><h5 class="card-title">Mono Chrome Tee</h5><p class="card-text product-price">M 450.00</p><button class="btn btn-outline-dark btn-sm quick-add-btn">Quick Add</button></div>
+          </div></div>
+          <div class="col-md-6 col-lg-3 mb-4"><div class="product-card">
+            <div class="product-image real" style="background-image:url('img/product-caps.jpg')"></div>
+            <div class="card-body"><h5 class="card-title">Stealth Cap</h5><p class="card-text product-price">M 300.00</p><button class="btn btn-outline-dark btn-sm quick-add-btn">Quick Add</button></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Our Store -->
+    <section id="store-categories" class="py-5">
+      <div class="container">
+        <h2 class="text-center section-heading">Explore Our Store</h2>
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4"><a href="#" class="category-card-link-v2"><div class="category-card-v2 baked">
+            <div class="category-image" style="background-image:url('img/cat-apparel-baked.jpg')"></div>
+            <div class="category-overlay"><h3 class="category-title-v2 baked-text">Apparel</h3></div></div></a></div>
+          <div class="col-md-6 col-lg-3 mb-4"><a href="#" class="category-card-link-v2"><div class="category-card-v2 baked">
+            <div class="category-image" style="background-image:url('img/cat-footwear-baked.jpg')"></div>
+            <div class="category-overlay"><h3 class="category-title-v2 baked-text">Footwear</h3></div></div></a></div>
+          <div class="col-md-6 col-lg-3 mb-4"><a href="#" class="category-card-link-v2"><div class="category-card-v2 baked">
+            <div class="category-image" style="background-image:url('img/cat-accessories-baked.jpg')"></div>
+            <div class="category-overlay"><h3 class="category-title-v2 baked-text">Accessories</h3></div></div></a></div>
+          <div class="col-md-6 col-lg-3 mb-4"><a href="#" class="category-card-link-v2"><div class="category-card-v2 baked">
+            <div class="category-image" style="background-image:url('img/cat-headwear-baked.jpg')"></div>
+            <div class="category-overlay"><h3 class="category-title-v2 baked-text">Headwear</h3></div></div></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop By Brand -->
+    <section id="featured-brands" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5 section-heading">Shop By Brand</h2>
+        <div class="row align-items-center justify-content-center">
+          <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4 text-center"><div class="brand-logo"><img src="img/brand-0.png" alt="baba·ganoush"></div></div>
+          <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4 text-center"><div class="brand-logo"><img src="img/brand-1.png" alt="RIDIC"></div></div>
+          <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4 text-center"><div class="brand-logo"><img src="img/brand-2.png" alt="CAV de COMBO"></div></div>
+          <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4 text-center"><div class="brand-logo"><img src="img/brand-3.png" alt="bonono"></div></div>
+          <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4 text-center"><div class="brand-logo"><img src="img/brand-4.png" alt="Sqo Syndicate"></div></div>
+          <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4 text-center"><div class="brand-logo"><img src="img/brand-5.png" alt="IFRIQIYA"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Collections -->
+    <section id="home-collections" class="py-5">
+      <div class="container">
+        <h2 class="text-center section-heading">Explore Collections</h2>
+        <div class="row">
+          <div class="col-lg-6 mb-4"><a href="#" class="collection-card-link-v2"><div class="collection-card-v2 collection-card-large baked">
+            <div class="collection-image" style="background-image:url('img/coll-1881-baked.jpg')"></div>
+            <div class="collection-overlay-v2"><div class="collection-content">
+              <h3 class="collection-title-v2 baked-text">Limited Edition Drops</h3>
+              <p class="collection-tagline">Exclusive pieces, once they're gone, they're gone.</p>
+              <span class="collection-cta">Shop Now →</span></div></div></div></a></div>
+          <div class="col-lg-6"><div class="row">
+            <div class="col-12 mb-4"><a href="#" class="collection-card-link-v2"><div class="collection-card-v2 collection-card-small baked">
+              <div class="collection-image" style="background-image:url('img/coll-5-baked.jpg')"></div>
+              <div class="collection-overlay-v2"><div class="collection-content">
+                <h3 class="collection-title-v2 baked-text">Urban Essentials</h3>
+                <p class="collection-tagline">The city-proof foundation of your wardrobe.</p>
+                <span class="collection-cta">Discover →</span></div></div></div></a></div>
+            <div class="col-12 mb-4"><a href="#" class="collection-card-link-v2"><div class="collection-card-v2 collection-card-small baked">
+              <div class="collection-image" style="background-image:url('img/coll-1234-baked.jpg')"></div>
+              <div class="collection-overlay-v2"><div class="collection-content">
+                <h3 class="collection-title-v2 baked-text">Summer Vibes</h3>
+                <p class="collection-tagline">Lightweight fabrics for warm days and hot nights.</p>
+                <span class="collection-cta">Explore →</span></div></div></div></a></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- "Current Sales" and "Upcoming Pop-Up Event" exist in the template but are display:none there, so they are omitted here. -->
+
+    <!-- From The Blog -->
+    <section id="blog-highlights" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5 section-heading">From The Blog</h2>
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4"><div class="blog-post-card">
+            <div class="blog-post-image-placeholder ph" data-file="img/streetwear.png"></div>
+            <div class="card-body"><h5 class="blog-post-title card-title">The Rise of Lesotho Streetwear</h5>
+              <p class="blog-post-snippet card-text text-muted">A look into the vibrant local scene and the creators shaping its future...</p>
+              <a href="#" class="btn btn-sm btn-outline-dark">Read More</a></div></div></div>
+          <div class="col-lg-4 col-md-6 mb-4"><div class="blog-post-card">
+            <div class="blog-post-image-placeholder" style="background:url('img/sale-1-sneakers.jpg') center / cover"></div>
+            <div class="card-body"><h5 class="blog-post-title card-title">Sneaker Care 101: Keep 'Em Fresh</h5>
+              <p class="blog-post-snippet card-text text-muted">Our top tips and tricks for maintaining your prized sneaker collection...</p>
+              <a href="#" class="btn btn-sm btn-outline-dark">Read More</a></div></div></div>
+          <div class="col-lg-4 col-md-6 mb-4"><div class="blog-post-card">
+            <div class="blog-post-image-placeholder ph" data-file="img/joachim.png"></div>
+            <div class="card-body"><h5 class="blog-post-title card-title">Exclusive Interview: Local Designer Spotlight</h5>
+              <p class="blog-post-snippet card-text text-muted">We chat with one of Lesotho's hottest designers about their journey and inspiration...</p>
+              <a href="#" class="btn btn-sm btn-outline-dark">Read More</a></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter-signup" class="py-5 text-center">
+      <div class="container">
+        <h2 class="section-heading mb-3">Join the Movement</h2>
+        <p class="lead mb-4">Get early access to drops, exclusive deals, and insider news.</p>
+        <form class="row justify-content-center" onsubmit="return false">
+          <div class="col-md-6 col-lg-5">
+            <label for="emailSignup" class="sr-only">Email address</label>
+            <input type="email" class="form-control form-control-lg newsletter-input" id="emailSignup" placeholder="Enter your email">
+          </div>
+          <div class="col-auto"><button type="submit" class="btn btn-lg newsletter-submit-btn">Subscribe</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (theme footer.php only prints site info; columns follow the portfolio mockup's SUPPORT block) -->
+  <footer class="site-footer-mock" id="colophon">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4"><a class="navbar-brand shipa-wordmark p-0" href="#">SHIPA</a>
+          <p class="copyright-text mt-2">Streetwear from Lesotho and beyond.</p></div>
+        <div class="col-md-4 mb-4"><h5>Shop</h5><ul>
+          <li><a class="footer-link" href="#">New Arrivals</a></li><li><a class="footer-link" href="#">Brands</a></li>
+          <li><a class="footer-link" href="#">Collections</a></li><li><a class="footer-link" href="#">Pop-Ups</a></li></ul></div>
+        <div class="col-md-4 mb-4"><h5>Support</h5><ul>
+          <li><a class="footer-link" href="#">FAQs</a></li><li><a class="footer-link" href="#">Shipping &amp; Returns</a></li>
+          <li><a class="footer-link" href="#">Privacy Policy</a></li><li><a class="footer-link" href="#">Terms of Service</a></li></ul></div>
+      </div>
+      <hr>
+      <p class="copyright-text text-center mb-0">&copy; 2026 Shipa. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<div id="chat-bubble">Chat</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // ?capture: hide the floating chat bubble for full-page screenshots.
+  if (location.search.includes('capture')) {
+        document.getElementById('chat-bubble').style.display = 'none';
+  }
+</script>
+<script>
+{
+  // #compare shows the comparison view; anything else shows the mockup.
+  const page = document.getElementById('page');
+  const chat = document.getElementById('chat-bubble');
+  const cmp = document.getElementById('compare-view');
+  const links = document.querySelectorAll('.view-switch a');
+  const show = () => {
+    const isCmp = location.hash === '#compare';
+    cmp.hidden = !isCmp;
+    page.hidden = isCmp;
+    chat.hidden = isCmp;
+    links.forEach(a => a.toggleAttribute('aria-current', false));
+    links.forEach(a => { if (a.dataset.view === (isCmp ? 'compare' : 'mockup')) a.setAttribute('aria-current', 'page'); });
+  };
+  window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+  show();
+
+  const tabs = { desktop: document.getElementById('cmp-desktop'), mobile: document.getElementById('cmp-mobile') };
+  const grids = { desktop: document.getElementById('cmp-grid-desktop'), mobile: document.getElementById('cmp-grid-mobile') };
+  const pick = size => {
+    for (const k of ['desktop', 'mobile']) {
+      tabs[k].setAttribute('aria-pressed', String(k === size));
+      grids[k].hidden = k !== size;
+    }
+  };
+  tabs.desktop.addEventListener('click', () => pick('desktop'));
+  tabs.mobile.addEventListener('click', () => pick('mobile'));
+}
+</script>
+</body>
+</html>

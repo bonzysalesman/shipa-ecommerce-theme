@@ -1,0 +1,857 @@
+/* Primary Color Palette */
+:root {
+  /* Absolute Colors */
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Theme-dependent Colors (Light Scheme) */
+  --color-background: #f8f9fa;         /* Light grey background */
+  --color-text-primary: #212529;       /* Dark text for readability */
+  --color-text-secondary: #555555;     /* Slightly lighter dark grey for secondary text */
+  
+  --color-surface-1: #ffffff;          /* For cards, modals, etc. - pure white */
+  --color-surface-2: #e9ecef;          /* Slightly off-white, for subtle backgrounds */
+  
+  --color-border-primary: #ced4da;     /* Standard border color */
+  --color-border-secondary: #adb5bd;   /* Slightly darker border */
+
+  --color-accent: #39FF14;             /* Neon Green */
+  --color-accent-contrast: #000000;    /* Text color for on accent elements */
+
+  /* Legacy (review if still needed or rename/remove) */
+  /* --color-dark-grey-1: #121212; becomes --color-text-primary or similar */
+  /* --color-dark-grey-2: #1e1e1e; becomes --color-text-secondary or similar */
+  /* --color-light-grey: #f5f5f5; becomes --color-background or similar */
+}
+
+/* Basic Body Styling */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Placeholder for Typography Styles */
+/* Typography styles will go here */
+
+/* Placeholder for Component-Specific Styles */
+
+/* Navigation Bar Styles */
+/* Bootstrap's navbar-light class handles most text colors. We can fine-tune. */
+.navbar.bg-light { /* Overriding Bootstrap's default bg-light if needed */
+    background-color: var(--color-surface-1) !important; /* Use our surface color */
+    box-shadow: 1px 2px 3px rgba(124, 124, 124, 0.324);
+    box-shadow: 1px 2px 3px rgba(124, 124, 124, 0.324);
+    padding: 10px 5px;
+    border: 0;
+}
+
+.navbar-brand { /* SHIPA Logo */
+  font-weight: bold;
+  font-size: 1.75rem;
+  color: var(--color-text-primary) !important; 
+}
+
+.navbar-nav .nav-link {
+  color: var(--color-text-secondary) !important; /* Use secondary text color for links */
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+  transition: color 0.3s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--color-accent) !important;
+}
+
+/* Icon Placeholders */
+.navbar-nav.flex-row .nav-link { 
+  color: var(--color-text-secondary) !important;
+  font-weight: bold;
+}
+
+.navbar-nav.flex-row .nav-link:hover {
+  color: var(--color-accent) !important;
+}
+
+/* --- Header --- */
+.navbar.bg-light {
+  background-color: var(--color-surface-1) !important;
+}
+
+.navbar-nav .nav-link {
+border-right: none; 
+color: var(--color-text-secondary) !important;
+margin: 0 0.5rem;
+transition: color 0.3s ease-in-out;
+font-weight: 500;
+font-family: 'Inter', 'Courier New', Courier, monospace;
+text-transform: uppercase;
+}
+.navbar-nav li {
+  border-right: none;
+  color: var(--color-text-secondary) !important;
+  margin: 0 0.5rem;
+  transition: color 0.3s ease-in-out;
+  font-family: 'Source Sans Pro';
+  font-weight: 800;
+  }
+.navbar-nav .nav-link:last-child {
+  border-right: none;
+}
+.navbar-nav li a {
+  color: #000;
+  font-weight: 800;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+color: var(--color-text-primary) !important;
+}
+
+.nav-icon-link:hover svg {
+  color: var(--color-accent) !important;
+}
+
+/* Hero Section Styles */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--color-surface-1); /* Light background */
+  background-image: url('../img/1234.png'); /* Optional: Add a light theme background image */
+  background-size: cover;
+  background-position: center;
+  padding: 2rem;
+  position: relative; 
+}
+
+.hero-overlay {
+  /* Overlay might not be needed for light theme, or could be very subtle if used with an image */
+  /* background-color: rgba(255, 255, 255, 0.5); */
+}
+
+.hero-section h1 {
+  font-size: 3.5rem; 
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+}
+
+.hero-section .subheading {
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+}
+
+.hero-section .cta-button {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: bold;
+  padding: 0.75rem 2.5rem;
+  border-radius: 0.375rem; 
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+}
+
+.hero-section .cta-button:hover {
+  background-color: #2ce60b; /* Slightly different shade of green on hover */
+  color: var(--color-accent-contrast);
+  transform: translateY(-2px);
+}
+
+/* --- General Section Styling --- */
+.section-heading {
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- Product Card Styling --- */
+.product-card {
+  background-color: var(--color-surface-1);
+  border-radius: 0.375rem;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border: 1px solid var(--color-border-primary);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.product-image {
+  height: 300px;
+  background-color: var(--color-surface-2);
+  border-radius: 0.25rem 0.25rem 0 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-card .card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.product-card .product-price {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.quick-add-btn {
+  border: 2px solid var(--color-text-primary);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-1);
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-top: auto;
+  width: 100%;
+}
+
+.quick-add-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../img/1234.png');
+  background-size: cover;
+  background-position: center;
+  padding: 2rem;
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero-section .subheading {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+.hero-section .cta-button {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: bold;
+  padding: 0.75rem 2.5rem;
+  border-radius: 0.375rem;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+}
+
+.hero-section .cta-button:hover {
+  background-color: #2ce60b; /* Slightly lighter neon green */
+  color: var(--color-accent-contrast);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    min-height: 70vh;
+  }
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+  .hero-section .subheading {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- Featured Products Section --- */
+#featured-products {
+  background-color: var(--color-background); /* Main page background */
+  padding-top: 3rem; /* Added padding for visual separation */
+  padding-bottom: 3rem; /* Added padding for visual separation */
+}
+
+.product-card {
+  background-color: var(--color-surface-1); /* White cards */
+  padding: 1.5rem;
+  border-radius: 0.375rem; 
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border: 1px solid var(--color-border-primary); /* Subtle light border */
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* Softer shadow for light theme */
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1); /* Slightly more pronounced shadow on hover */
+}
+
+.product-image-placeholder {
+  height: 250px; 
+  background-color: var(--color-surface-2); /* Light grey placeholder bg */
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.product-card .card-body {
+  padding: 0; 
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; 
+}
+
+.product-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.product-card .product-price {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.quick-add-btn {
+  border: 1px solid var(--color-border-secondary); /* Darker border for outline */
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-1); /* Ensure it has a light background initially */
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  margin-top: auto; 
+  width: 100%; 
+}
+
+.quick-add-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}
+
+/* --- Store Categories V2 --- */
+.category-card-link-v2 {
+  text-decoration: none;
+}
+
+.category-card-v2 {
+min-height: 320px;
+border-radius: 0.5rem;
+overflow: hidden;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.category-card-v2 .category-image {
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background-size: cover;
+background-position: center;
+transition: transform 0.4s ease-out, filter 0.4s ease-out;
+}
+
+.category-card-v2:hover .category-image {
+transform: scale(1.1);
+filter: brightness(0.9) saturate(1.1);
+}
+
+.category-card-v2 .category-overlay {
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+background-color: rgba(0, 0, 0, 0.4);
+transition: background-color 0.4s ease-out;
+}
+
+.category-card-v2:hover .category-overlay {
+background-color: rgba(0, 0, 0, 0.2);
+}
+
+.category-title-v2 {
+font-size: 1.75rem;
+font-weight: 700;
+color: var(--color-white);
+text-transform: uppercase;
+text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+border: 3px solid var(--color-white);
+padding: 0.75rem 1.5rem;
+transition: transform 0.4s ease-out, color 0.4s ease-out;
+}
+
+.category-card-v2:hover .category-title-v2 {
+color: var(--color-accent);
+border-color: var(--color-accent);
+transform: scale(1.05);
+}
+
+/* --- Home Collections V2 --- */
+.collection-card-link-v2 {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+.collection-card-v2 {
+position: relative;
+border-radius: 0.5rem;
+overflow: hidden;
+height: 100%;
+display: flex;
+}
+
+/* Set specific heights for the asymmetrical layout */
+.collection-card-large {
+min-height: 600px;
+}
+.collection-card-small {
+min-height: 284px; /* (600px - 32px gap) / 2 */
+}
+
+.collection-card-v2 .collection-image {
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background-size: cover;
+background-position: center;
+transition: transform 0.4s ease-out;
+}
+
+.collection-card-v2:hover .collection-image {
+transform: scale(1.05);
+}
+
+.collection-card-v2 .collection-overlay-v2 {
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+display: flex;
+align-items: flex-end; /* Align content to the bottom */
+justify-content: flex-start; /* Align content to the left */
+padding: 2rem;
+background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+transition: background-color 0.4s ease-out;
+}
+
+.collection-content {
+  color: var(--color-white);
+}
+
+.collection-title-v2 {
+font-size: 2.25rem;
+font-weight: 700;
+line-height: 1.2;
+margin-bottom: 0.5rem;
+position: relative;
+display: inline-block; /* For the pseudo-element */
+}
+
+.collection-title-v2::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--color-accent);
+  transition: width 0.4s ease-out;
+}
+
+.collection-card-v2:hover .collection-title-v2::after {
+  width: 60%;
+}
+
+.collection-tagline, .collection-cta {
+opacity: 0;
+transform: translateY(10px);
+transition: opacity 0.4s ease-out 0.1s, transform 0.4s ease-out 0.1s;
+}
+
+.collection-tagline {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.8);
+  max-width: 80%;
+}
+
+.collection-cta {
+  display: block;
+  font-weight: bold;
+  color: var(--color-accent);
+  margin-top: 1rem;
+}
+
+.collection-card-v2:hover .collection-tagline,
+.collection-card-v2:hover .collection-cta {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Responsive adjustments for the collection */
+@media (max-width: 991.98px) {
+  .collection-card-large, .collection-card-small {
+      min-height: 350px;
+  }
+}
+
+/* --- Promo Section --- */
+.promo-section-bg {
+  background-color: var(--color-surface-2); /* Light contrasting background */
+  /* background-image: url('path/to/your/light-promo-image.jpg'); */ 
+  background-size: cover;
+  background-position: center;
+  padding-top: 3rem; /* Added padding */
+  padding-bottom: 3rem; /* Added padding */
+  color: var(--color-text-primary); /* Text should be dark */
+}
+
+#promo-section .section-heading {
+    margin-bottom: 1rem; 
+    color: var(--color-text-primary);
+}
+
+#promo-section p.lead {
+  color: var(--color-text-secondary);
+  font-size: 1.25rem;
+  max-width: 700px; 
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.promo-cta {
+  background-color: var(--color-text-primary); /* Dark button on light bg */
+  color: var(--color-white); /* White text on dark button */
+  font-weight: bold;
+  padding: 0.75rem 2.5rem;
+  border-radius: 0.375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, transform 0.2s ease;
+  border: 1px solid var(--color-text-primary);
+}
+
+.promo-cta:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+/* --- Newsletter Signup Section --- */
+#newsletter-signup {
+  background-color: var(--color-background); /* Main page background */
+  padding-top: 3rem; /* Added padding */
+  padding-bottom: 3rem; /* Added padding */
+}
+
+#newsletter-signup .section-heading {
+  color: var(--color-text-primary);
+}
+
+#newsletter-signup p.lead {
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.newsletter-input {
+  background-color: var(--color-surface-1); 
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-primary); 
+  padding: 0.75rem 1rem; 
+}
+
+.newsletter-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.newsletter-input:focus {
+  background-color: var(--color-surface-1);
+  color: var(--color-text-primary);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.25rem rgba(57, 255, 20, 0.25); 
+}
+
+.newsletter-submit-btn {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: bold;
+  padding: 0.75rem 2rem; 
+  border: none;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+}
+
+.newsletter-submit-btn:hover {
+  background-color: #2ce60b; 
+  color: var(--color-accent-contrast);
+  transform: translateY(-1px);
+}
+
+
+/* --- Footer --- */
+/* Bootstrap's .bg-light and .text-dark handle most of this in index.html */
+footer.bg-light {
+    background-color: var(--color-surface-2) !important; /* Use our own light grey */
+    color: var(--color-text-primary) !important;
+}
+
+footer h5 { 
+  color: var(--color-text-primary);
+  letter-spacing: 0.05em;
+}
+
+.footer-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-accent);
+  padding-left: 5px; 
+}
+
+.footer-social-icon {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 1.2rem; 
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-social-icon:hover {
+  color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.footer-brand {
+    color: var(--color-accent) !important; 
+    font-weight: bold;
+}
+
+footer hr {
+    border-top: 1px solid var(--color-border-primary); /* Lighter hr */
+}
+
+.copyright-text {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary); 
+}
+
+/* Component-specific styles will go here */
+
+
+/* --- Responsive Adjustments --- */
+
+/* Medium devices (tablets, less than 992px) */
+@media (max-width: 991.98px) {
+  .hero-section h1 {
+    font-size: 3rem; /* Adjusted from 3.5rem */
+  }
+  .hero-section .subheading {
+    font-size: 1.3rem; /* Adjusted from 1.5rem */
+  }
+  .section-heading {
+    font-size: 2.2rem; /* Adjusted from 2.5rem */
+  }
+}
+
+/* Small devices (landscape phones, less than 768px) */
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding: 3rem 1rem; /* Reduce padding on smaller hero */
+    min-height: auto; /* Allow hero to shrink if content is short */
+  }
+  .hero-section h1 {
+    font-size: 2.5rem; /* Further reduce hero heading */
+  }
+  .hero-section .subheading {
+    font-size: 1.15rem; /* Further reduce hero subheading */
+  }
+  .section-heading {
+    font-size: 2rem; /* Further reduce section headings */
+  }
+  #featured-products .container,
+  #promo-section .container,
+  #newsletter-signup .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .product-card {
+    padding: 1rem; /* Reduce padding inside product cards */
+  }
+  .product-image-placeholder {
+    height: 200px; /* Reduce placeholder height */
+  }
+
+  /* Newsletter form stacking */
+  #newsletter-signup form .col-md-6,
+  #newsletter-signup form .col-auto {
+    width: 100%; /* Make input and button full width */
+    margin-bottom: 1rem; /* Add some space between them */
+  }
+  #newsletter-signup form .col-auto button {
+    width: 100%; /* Make button full width */
+  }
+
+  /* Footer text alignment */
+  footer .text-md-start {
+    text-align: center !important; /* Force center alignment for footer columns */
+  }
+  footer .justify-content-md-start {
+    justify-content: center !important; /* Center social icons */
+  }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+  .hero-section h1 {
+    font-size: 2rem; /* Smallest hero heading */
+  }
+  .hero-section .subheading {
+    font-size: 1rem; /* Smallest hero subheading */
+  }
+  .hero-section .cta-button {
+    padding: 0.6rem 1.5rem; /* Smaller CTA */
+    font-size: 0.9rem;
+  }
+  .section-heading {
+    font-size: 1.75rem; /* Smallest section headings */
+  }
+  .product-card .card-title {
+    font-size: 1.1rem;
+  }
+  .promo-cta, .newsletter-submit-btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  #chat-bubble {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+
+/* --- Live Chat Bubble --- */
+#chat-bubble {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast); /* Updated to use the specific variable */
+  padding: 15px 20px; /* Adjusted padding for a less circular look if "Chat" text is used */
+  border-radius: 25px; /* Pill shape */
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Softer shadow for light theme */
+  z-index: 1050; /* Ensure it's above most other content, Bootstrap modals are 1050+ */
+  font-weight: bold;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+#chat-bubble:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* Softer hover shadow for light theme */
+}
+
+/* --- From The Blog --- */
+.blog-post-card {
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-post-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.blog-post-image {
+  height: 220px;
+  background-color: var(--color-surface-2);
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  background-size: cover;
+  background-position: center;
+}
+
+.blog-post-card .card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.blog-post-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.blog-post-link {
+    text-decoration: none;
+    color: var(--color-text-primary);
+    transition: color 0.3s ease;
+}
+
+.blog-post-link:hover {
+    color: var(--color-accent);
+}
+
+.blog-post-snippet {
+  font-size: 0.95rem;
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+}
+
+.read-more-link {
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--color-text-primary);
+    transition: color 0.3s ease;
+}
+
+.read-more-link:hover {
+    color: var(--color-accent);
+}
