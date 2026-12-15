@@ -1,0 +1,16 @@
+/*
+Theme Name:        SHIPA
+Theme URI:         https://github.com/bonzysalesman/shipa-ecommerce-theme
+Description:       Streetwear storefront theme for SHIPA: a child of Underscores (_s) with Bootstrap 5 and WooCommerce support. Front page sections: hero, new arrivals, store categories, brands, collections, blog and newsletter.
+Template:          underscores
+Version:           0.1.0
+Requires at least: 6.5
+Tested up to:      7.2
+Requires PHP:      8.1
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       shipa
+Tags:              e-commerce, custom-logo, custom-menu, featured-images, threaded-comments
+*/
+
+/* Styles live in assets/css/; WordPress only reads this file's header. */
