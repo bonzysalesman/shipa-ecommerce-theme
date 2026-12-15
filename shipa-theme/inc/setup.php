@@ -80,3 +80,20 @@ function shipa_excerpt_more() {
 	return '&hellip;';
 }
 add_filter( 'excerpt_more', 'shipa_excerpt_more' );
+
+/**
+ * The blog sidebar belongs to the blog: pages (including cart, checkout and
+ * account) are full width. Reports sidebar-1 as empty there; the parent's
+ * sidebar.php and its "no-sidebar" body class both go by this check.
+ *
+ * @param bool       $is_active Whether the sidebar has widgets.
+ * @param int|string $index     Sidebar ID.
+ * @return bool
+ */
+function shipa_hide_sidebar_on_pages( $is_active, $index ) {
+	if ( 'sidebar-1' === $index && is_page() ) {
+		return false;
+	}
+	return $is_active;
+}
+add_filter( 'is_active_sidebar', 'shipa_hide_sidebar_on_pages', 10, 2 );

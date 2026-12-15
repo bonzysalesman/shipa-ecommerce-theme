@@ -34,7 +34,7 @@ if ( is_wp_error( $shipa_terms ) || ! $shipa_terms ) {
 				$shipa_thumb = absint( get_term_meta( $shipa_term->term_id, 'thumbnail_id', true ) );
 				$shipa_img   = $shipa_thumb ? wp_get_attachment_image_url( $shipa_thumb, 'shipa-card' ) : '';
 				?>
-				<div class="col-6 col-lg-3">
+				<div class="col-md-6 col-lg-3">
 					<a class="category-card<?php echo $shipa_img ? '' : ' no-image'; ?>" href="<?php echo esc_url( get_term_link( $shipa_term ) ); ?>">
 						<?php if ( $shipa_img ) : ?>
 							<img class="category-card-image" src="<?php echo esc_url( $shipa_img ); ?>" alt="" loading="lazy">

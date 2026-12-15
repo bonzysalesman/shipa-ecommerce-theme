@@ -49,7 +49,7 @@ defined( 'ABSPATH' ) || exit;
 						<li class="nav-item">
 							<a class="nav-link" href="<?php echo esc_url( shipa_account_url() ); ?>">
 								<?php echo shipa_icon( 'account' ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>
-								<span><?php is_user_logged_in() ? esc_html_e( 'My Account', 'shipa' ) : esc_html_e( 'Log in', 'shipa' ); ?></span>
+								<span><?php esc_html_e( 'My Account', 'shipa' ); ?></span>
 							</a>
 						</li>
 						<?php

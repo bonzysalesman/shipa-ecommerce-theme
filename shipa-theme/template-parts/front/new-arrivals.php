@@ -25,8 +25,5 @@ if ( ! $shipa_has_products ) {
 	<div class="container">
 		<h2 class="section-heading text-center"><?php esc_html_e( 'New Arrivals', 'shipa' ); ?></h2>
 		<?php echo do_shortcode( '[products limit="4" columns="4" orderby="date" order="DESC" visibility="visible"]' ); ?>
-		<p class="text-center mt-2 mb-0">
-			<a class="btn btn-outline-dark" href="<?php echo esc_url( shipa_shop_url() ); ?>"><?php esc_html_e( 'Shop all', 'shipa' ); ?></a>
-		</p>
 	</div>
 </section>

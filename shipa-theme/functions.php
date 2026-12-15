@@ -22,6 +22,7 @@ require SHIPA_DIR . '/inc/enqueue.php';
 require SHIPA_DIR . '/inc/class-shipa-nav-walker.php';
 require SHIPA_DIR . '/inc/template-tags.php';
 require SHIPA_DIR . '/inc/customizer.php';
+require SHIPA_DIR . '/inc/newsletter.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require SHIPA_DIR . '/inc/woocommerce.php';

@@ -15,7 +15,7 @@ $shipa_brands = get_terms(
 		'taxonomy'   => 'product_brand',
 		'hide_empty' => true,
 		'number'     => 12,
-		'orderby'    => 'name',
+		'orderby'    => 'menu_order', // Products > Brands drag-and-drop order.
 	)
 );
 if ( is_wp_error( $shipa_brands ) || ! $shipa_brands ) {

@@ -96,7 +96,7 @@ function shipa_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'Newsletter', 'shipa' ),
 			'panel'       => 'shipa_front',
-			'description' => __( 'Paste the sign-up form shortcode from your newsletter plugin (for example MailPoet or Mailchimp for WP). The section stays hidden until a shortcode is set.', 'shipa' ),
+			'description' => __( 'To use a newsletter plugin (for example MailPoet or Mailchimp for WP), paste its sign-up form shortcode. Without one, the theme\'s own form saves addresses to the site; export or erase them under Tools > Export / Erase Personal Data.', 'shipa' ),
 		)
 	);
 	$text( 'shipa_newsletter', 'newsletter_heading', __( 'Heading', 'shipa' ) );

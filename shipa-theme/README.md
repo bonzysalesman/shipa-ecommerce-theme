@@ -25,7 +25,7 @@ What this child theme changes in the parent:
 | `_s_woocommerce_wrapper_before/after`, `_s_woocommerce_cart_link`, `_s_woocommerce_header_cart` | Replaced (`inc/woocommerce.php`): no shop sidebar, and a cart icon with an AJAX-updated count. |
 | WooCommerce image sizes (150 / 300px) | Raised to 600 / 900px. |
 | Product grid floats in `woocommerce.css` | Overridden with CSS grid in `assets/css/woocommerce.css`. |
-| Sidebar on cart, checkout and account pages | Hidden. |
+| Blog sidebar on pages (including cart, checkout and account) | Hidden; it shows on posts and archives only. |
 
 Blog posts, pages, archives, search, comments and 404 use the parent's templates as they are, styled by `assets/css/theme.css`.
 
@@ -41,9 +41,13 @@ Blog posts, pages, archives, search, comments and 404 use the parent's templates
 | Shop By Brand | WooCommerce brands (Products > Brands) with their logos |
 | Explore Collections | Customizer: 3 promo cards (title, tagline, link text, link, image) |
 | From The Blog | The 3 latest posts |
-| Newsletter | Customizer: shows only once a sign-up form shortcode is set (for example from MailPoet), so there's never a form that goes nowhere |
+| Newsletter | Customizer: heading and text. With a newsletter plugin's shortcode set, its form; otherwise the theme's own form (below) |
 
-The Customizer settings are under **Appearance > Customize > SHIPA front page**.
+The Customizer settings are under **Appearance > Customize > SHIPA front page**. Sizes, colours and spacing follow the mockup's CSS (`../mockup/css/custom.css`), including its 1140px container.
+
+### Newsletter sign-up
+
+Without a plugin shortcode, the form saves addresses to the option `shipa_newsletter_subscribers`, with the time each signed up. Nothing is emailed. Addresses can be exported or erased under **Tools > Export / Erase Personal Data**. To send newsletters, install a newsletter plugin and paste its form shortcode in the Customizer; the theme's form then steps aside.
 
 ## Menus
 
@@ -62,7 +66,9 @@ inc/enqueue.php            Bootstrap 5 (jsDelivr), Inter, theme CSS/JS
 inc/class-shipa-nav-walker.php  Bootstrap 5 navbar markup for wp_nav_menu()
 inc/template-tags.php      settings defaults and small helpers
 inc/customizer.php         front page and footer settings
-inc/woocommerce.php        overrides of the parent's WooCommerce functions
+inc/woocommerce.php        overrides of the parent's WooCommerce functions,
+                           "Quick Add", the loti shown as M, brand order
+inc/newsletter.php         built-in newsletter sign-up
 header.php / footer.php    Bootstrap navbar and footer
 front-page.php             front page sections in template-parts/front/
 assets/css/theme.css       site styles
@@ -73,5 +79,7 @@ assets/js/theme.js         closes the mobile menu after in-page links
 ## Notes
 
 - Bootstrap (5.3.3) and the Inter font load from jsDelivr and Google Fonts. To self-host them, change `inc/enqueue.php`.
-- The mockup's hero, category and collection crops have their titles burned into the image, so the theme doesn't use them; it renders those titles as text over clean photos you choose.
+- Prices: the loti (LSL) is shown as **M**, as on the mockup; set the currency position to "Left with space" (WooCommerce > Settings > General) for "M 1,200.00".
+- Product cards say **Quick Add** for products that add straight to the cart.
+- The theme renders every title as text. The staging demo photos (`../mockup/img/clean/`) are the mockup's crops with their burned-in text painted out; replace them with real photos in the Customizer and under Products > Categories.
 - Local testing: see `../staging/README.md`.

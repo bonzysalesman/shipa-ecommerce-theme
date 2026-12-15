@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 	<footer id="colophon" class="site-footer">
 		<div class="container">
 			<div class="row">
-				<div class="col-md-6 mb-4">
+				<div class="col-md-4 mb-4">
 					<?php shipa_brand(); ?>
 					<?php $shipa_tagline = shipa_mod( 'footer_tagline' ); ?>
 					<?php if ( $shipa_tagline ) : ?>

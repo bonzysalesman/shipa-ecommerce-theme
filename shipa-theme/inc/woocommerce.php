@@ -37,23 +37,6 @@ add_action( 'after_setup_theme', 'shipa_woocommerce_setup', 11 );
 remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
 
 /**
- * Cart, checkout and account are ordinary pages, so the parent's page.php
- * adds the blog sidebar. Report sidebar-1 as empty there; the parent's
- * sidebar.php and its "no-sidebar" body class both go by this check.
- *
- * @param bool       $is_active Whether the sidebar has widgets.
- * @param int|string $index     Sidebar ID.
- * @return bool
- */
-function shipa_hide_sidebar_on_store_pages( $is_active, $index ) {
-	if ( 'sidebar-1' === $index && ( is_cart() || is_checkout() || is_account_page() ) ) {
-		return false;
-	}
-	return $is_active;
-}
-add_filter( 'is_active_sidebar', 'shipa_hide_sidebar_on_store_pages', 10, 2 );
-
-/**
  * Open WooCommerce's main content (replaces the parent's wrapper).
  */
 function _s_woocommerce_wrapper_before() {
@@ -108,3 +91,44 @@ function shipa_related_products_args( $args ) {
 	return $args;
 }
 add_filter( 'woocommerce_output_related_products_args', 'shipa_related_products_args', 20 );
+
+/**
+ * Show the loti as "M" (maloti), as SHIPA does, instead of WooCommerce's "L".
+ *
+ * @param string $symbol   Currency symbol.
+ * @param string $currency Currency code.
+ * @return string
+ */
+function shipa_currency_symbol( $symbol, $currency ) {
+	return 'LSL' === $currency ? 'M' : $symbol;
+}
+add_filter( 'woocommerce_currency_symbol', 'shipa_currency_symbol', 10, 2 );
+
+/**
+ * "Quick Add" on product cards that add straight to the cart. Variable and
+ * out-of-stock products keep WooCommerce's "Select options" / "Read more".
+ *
+ * @param string     $text    Button text.
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function shipa_loop_add_to_cart_text( $text, $product ) {
+	if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
+		return __( 'Quick Add', 'shipa' );
+	}
+	return $text;
+}
+add_filter( 'woocommerce_product_add_to_cart_text', 'shipa_loop_add_to_cart_text', 10, 2 );
+
+/**
+ * Let brands keep their drag-and-drop order (Products > Brands) on the front
+ * end too. WooCommerce only registers this in the admin.
+ *
+ * @param string[] $taxonomies Sortable taxonomies.
+ * @return string[]
+ */
+function shipa_sortable_brands( $taxonomies ) {
+	$taxonomies[] = 'product_brand';
+	return array_unique( $taxonomies );
+}
+add_filter( 'woocommerce_sortable_taxonomies', 'shipa_sortable_brands' );

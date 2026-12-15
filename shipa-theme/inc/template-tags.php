@@ -144,7 +144,7 @@ function shipa_footer_menu( $location ) {
 	if ( ! $menu ) {
 		return;
 	}
-	echo '<div class="col-6 col-md-3 mb-4">';
+	echo '<div class="col-md-4 mb-4">';
 	echo '<h2 class="footer-heading">' . esc_html( $menu->name ) . '</h2>';
 	wp_nav_menu(
 		array(
