@@ -68,6 +68,7 @@ add_action('init', function() {
 // Initialize search enhancement
 add_action('init', function() {
     $search_enhancement = SearchEnhancement::getInstance();
+    $search_enhancement->init();
 }, 8);
 
 function glauss_child_enqueue_child_styles() {
