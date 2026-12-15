@@ -38,6 +38,7 @@ if ! wp plugin is-active woocommerce >/dev/null 2>&1; then
   wp plugin install woocommerce --activate
   wp option update woocommerce_default_country "LS"
   wp option update woocommerce_currency "LSL"
+  wp option update woocommerce_currency_pos "left_space"
   wp option update woocommerce_onboarding_profile '{"skipped":true}' --format=json
   # New stores start in "Coming soon" mode, which hides the shop from visitors.
   wp option update woocommerce_coming_soon no

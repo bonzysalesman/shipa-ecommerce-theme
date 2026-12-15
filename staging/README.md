@@ -23,7 +23,16 @@ The site is bound to 127.0.0.1, so other devices on your network can't reach it.
 ./staging/seed-demo.sh
 ```
 
-Adds 7 products, 3 categories, 6 brands with logos, 3 blog posts, Home and Blog pages, and the Primary, Footer: Shop and Footer: Support menus, using the clean product photos and brand logos from `mockup/img/`. It runs once (it sets the option `shipa_demo_seeded`). It's slow, roughly half an hour, because every WP-CLI command starts its own container.
+Two parts, each runs once:
+
+1. `seed/seed.sh` adds 7 products, categories, 6 brands with logos, 3 blog posts and the Home and Blog pages, using the product photos and logos in `mockup/img/`. It's slow, roughly half an hour, because every WP-CLI command starts its own container. Option `shipa_demo_seeded`.
+2. `seed/mockup.php` makes the site match the homepage mockup: the logo, the hero, category and collection photos, an Accessories category, category and brand order, the mockup's menus and the pages they link to (Brands, Sales, Collections, Pop-Ups, Privacy Policy, Terms of Service). It runs as one `wp eval-file`, so it takes seconds. Option `shipa_demo_mockup`.
+
+The hero, category and collection photos in `mockup/img/clean/` are the mockup's crops with their burned-in text painted out. To rebuild them:
+
+```bash
+uv run --with opencv-python-headless --with numpy python staging/seed/clean-images.py
+```
 
 ## Everyday commands
 
