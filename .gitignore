@@ -43,3 +43,6 @@ img/
 *.gif
 header_white.png
 screenshot.png
+# Theme screenshots shown under Appearance > Themes
+!underscores/screenshot.png
+!shipa-theme/screenshot.png
